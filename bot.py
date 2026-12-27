@@ -9,18 +9,13 @@ intents = discord.Intents.default()
 intents.message_content = True
 intents.typing = False
 
-bot = commands.Bot(command_prefix='!', intents=intents)
+class Bot(commands.Bot):
 
-@bot.command()
-async def puff(ctx):
-    await ctx.send("puff puff pass")
+    async def setup_hook(self):
+        await self.load_extension("cogs.general")
+        await self.load_extension("cogs.greetings")
 
-@bot.command()
-async def info(ctx):
-    print(ctx.author)
-    print(ctx.guild)
-    print(ctx.channel)
-    print(ctx.message)
-    
+bot = Bot(command_prefix='!', intents=intents)
+
 
 bot.run(TOKEN)
