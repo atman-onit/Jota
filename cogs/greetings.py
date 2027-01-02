@@ -18,7 +18,7 @@ class greetings(commands.Cog): #class general extends commands.cog
             await channel.send(f'Bye-bye {member.mention}.')
 
     @commands.Cog.listener()
-    async def on_member_ban(guild, user):
+    async def on_member_ban(guild, member):
         channel = guild.system_channel
         if channel is not None:
                 await channel.send(f'{member.mention} banned from the Guild. Feed them to sandworm!')
