@@ -14,7 +14,7 @@ class Bot(commands.Bot):
     async def setup_hook(self):
         await self.load_extension("cogs.general")
         await self.load_extension("cogs.greetings")
-
+        await self.load_extension("cogs.moderation")
 bot = Bot(command_prefix='!', intents=intents)
 
 
